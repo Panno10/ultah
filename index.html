@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugeng Tanggap Warsa, Cah!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #120c06;
+            --gold: #f39c12;
+            --gold-light: #f1c40f;
+            --card-bg: #1e150a;
+            --text-color: #f3e5ab;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #2c1a04 0%, #0d0702 100%);
+        }
+
+        /* Fullscreen Slide System */
+        .slide-wrapper {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+            text-align: center;
+        }
+
+        /* Custom Button Style */
+        .btn {
+            background: linear-gradient(135deg, var(--gold), #d35400);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* SLIDE 1: AMPLUP & GUNUNGAN */
+        .envelope-box {
+            background: var(--card-bg);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .gunungan-img {
+            width: 140px;
+            filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.8));
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* SLIDE 2: DOA & TOMBOL PRANK */
+        .grid-doa {
+            display: flex;
+            gap: 20px;
+            max-width: 900px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card-doa {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            width: 260px;
+            text-align: center;
+        }
+
+        .card-doa h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .btn-prank-container {
+            position: relative;
+            width: 300px;
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        #btn-kabur {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        /* SLIDE 3: MEMORIES & FOTO FUNNY */
+        .photo-gallery {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .photo-frame {
+            background: #fff;
+            padding: 10px 10px 25px 10px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:nth-child(2) { transform: rotate(4deg); }
+        .photo-frame:nth-child(3) { transform: rotate(-2deg); }
+
+        .photo-frame:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 10;
+        }
+
+        .photo-frame img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .photo-caption {
+            color: #333;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* AUDIO CONTROLLER */
+        .audio-ctrl {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            cursor: pointer;
+            z-index: 999;
+
+        /* =================================================== */
+/* ATURAN UNTUK HP / LAYAR CILIK (RESPONSIF)           */
+/* =================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        /* Supaya ora ana masalah scroll sing ngganggu */
+        overflow-y: auto; 
+    }
+
+    /* Ngatur slide supaya muat ing layar HP */
+    .slide {
+        padding: 15px;
+        justify-content: flex-start; /* Supaya isi ora tumpuk ing tengah yen kepanjangen */
+        padding-top: 50px;
+    }
+
+    /* Ukuran Judhul ing HP */
+    h1 {
+        font-size: 1.8rem !important;
+    }
+
+    h2 {
+        font-size: 1.4rem !important;
+    }
+
+    p {
+        font-size: 0.9rem !important;
+    }
+
+    /* Ukuran Gambar Gunungan ing HP */
+    .gunungan-img {
+        width: 90px !important;
+    }
+
+    /* Box Amplop ing HP */
+    .envelope-box {
+        width: 90%;
+        padding: 20px 15px;
+    }
+
+    /* Tampilan Doa (Grid) dadi 1 Kolom */
+    .grid-doa {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+
+    .card-doa {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .card-doa h3 {
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+
+    .card-doa p {
+        font-size: 0.8rem !important;
+    }
+
+    /* Galeri Foto ing HP */
+    .photo-gallery {
+        gap: 10px;
+    }
+
+    .photo-frame {
+        padding: 5px 5px 15px 5px;
+    }
+
+    .photo-frame img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .photo-caption {
+        font-size: 0.7rem;
+    }
+
+    /* Tombol ing HP */
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* Tombol Prank Kabur (Disesuaikan supaya ora metu layar HP) */
+    .btn-prank-container {
+        width: 100%;
+        height: 50px;
+    }
+
+    /* Tombol Musik ing HP */
+    .audio-ctrl {
+        top: 10px;
+        right: 10px;
+        bottom: auto; /* Pindah menyang dhuwur ben ora nutupi tombol slide */
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audio-ctrl" onclick="toggleAudio()">
+        🎵 <span id="audio-status">Gamelan: Mute</span>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="jawa/SUGENG AMBAL WARSA (SELAMAT ULANG TAHUN VERSI JAWA) __ RIZKY INGGAR [mafn3OF8K6o].mp3" type="audio/ogg">
+    </audio>
+
+    <div class="slide-wrapper">
+
+        <div class="slide active" id="slide-1">
+            <div class="envelope-box">
+                <img src="jawa/vector-colorful-gunungan-wayang-javanese-of-indonesia-removebg-preview.png" class="gunungan-img" alt="Gunungan">
+                <h2 style="margin-top: 15px;">Wonten Surat Kagem Sampeyan!</h2>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Saking kanca ingkang paling ganteng dewe ing uripmu.</p>
+                <button class="btn" onclick="bukaAmplop()">✉️ Buka Amplope, Tulong!!!!</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h1>Sugeng Tanggap Warsa!</h1>
+            <p style="font-style: italic; color: var(--gold-light);">"Selamat Ulang Tahun, Ojo Tambah Tua Tok, Tapi Tambah luwih APIK karo dino WINGI!!!"</p>
+
+            <div class="grid-doa">
+                <div class="card-doa">
+                    <h3>🙏 Panjang Umur</h3>
+                    <p>Mugi-mugi Gusti paring umur ingkang berkah, ben biso bahagiakne wong tuomu.</p>
+                </div>
+                <div class="card-doa">
+                    <h3>💸 KUDU SUKSES </h3>
+                    <p>Mugi rezekine lancar kados banyu mili, ben kowe iso ngangkat derajate wong tuo, ojo isin opo karo seng mbok duweni, tetepo bersyukur karo opo sek mbok duweni, aku tetep bangga lan seneng duwe konco koyo kowe, aku yo njaluk ngapuro nek aku akeh salahe.</p>
+                </div>
+                <div class="card-doa">
+                    <h3>😂 Tetep Waras</h3>
+                    <p>Tansah diparingi kesehatan batin lan fisik, utamane kahanan emosi yen pas dikei cobaan karo gusti allah.</p>
+                </div>
+            </div>
+
+            <p id="prank-text" style="height: 25px; color: #e74c3c; font-weight: bold;"></p>
+
+            <div class="btn-prank-container">
+                <button class="btn" id="btn-kabur" onmouseover="kaburTombol()" onclick="lanjutSlide3()">Amien! Lanjut Ndelok Foto ➡️</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>Album Kenangan</h2>
+            <p style="font-size: 0.9rem;">Bukti yen awak dewe  pernah berjuang (lan konyol) bebarengan!</p>
+
+            <div class="photo-gallery">
+                <div class="photo-frame">
+                    <img src="jawa/WhatsApp Image 2026-08-08 at 14.38.26.jpeg" alt="Foto 1">
+                    <div class="photo-caption">Pas poto karo 2 artis ganteng</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="farel.jpg" alt="Foto 2">
+                    <div class="photo-caption">Sok ayu TENAN</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="jawa/WhatsApp Image 2026-08-08 at 14.35.28.jpeg" alt="Foto 3">
+                    <div class="photo-caption">Pas poto karo cees cees ku</div>
+                </div>
+            </div>
+
+            <div style="background: rgba(243, 156, 18, 0.15); border: 2px dashed var(--gold); padding: 15px 30px; border-radius: 10px; text-align: center; margin-top: 10px;">
+                <h3 style="color: var(--gold-light);">⚠️ PESAN PENTING! ⚠️</h3>
+                <p style="font-size: 1rem;">Sugeng ambal warsa yo ceesku! Suwon wis dadi kanca sing apik.<br><strong>Saiki wayahe:Traktiran Ditunggu Dina Iki! 🍜</strong></p>
+            </div>
+
+            <button class="btn" onclick="ulangKembali()" style="margin-top: 20px;">🔄 Ulangi Saking Awal</button>
+        </div>
+
+    </div>
+
+    <script>
+        // System Audio Simple
+        const audio = document.getElementById('bgm');
+        const audioStatus = document.getElementById('audio-status');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                audioStatus.innerText = "Gamelan: On 🔊";
+            } else {
+                audio.pause();
+                audioStatus.innerText = "Gamelan: Mute 🔇";
+            }
+        }
+
+        // Navigasi Slide
+        function showSlide(index) {
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+        }
+
+        function bukaAmplop() {
+            audio.play().catch(() => {}); // Play audio otomatis saat klik
+            audioStatus.innerText = "Gamelan: On 🔊";
+            showSlide(1); // Pindah ke Slide 2
+        }
+
+        // Fitur Tombol Kabur (Ngeselin)
+        let hitungKabur = 0;
+        function kaburTombol() {
+            const btn = document.getElementById('btn-kabur');
+            const prankText = document.getElementById('prank-text');
+
+            if (hitungKabur < 4) {
+                // Pindahkan tombol secara acak
+                const x = (Math.random() - 0.5) * 300;
+                const y = (Math.random() - 0.5) * 150;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+
+                const pesan = [
+                    "Eits, ora iso diklik! 😜",
+                    "Maca doane dhisik seng tenanan! 😂",
+                    "Ayo usaha sithik meneh! 🤪",
+                    "Sepisan maneh, temenan iki!"
+                ];
+                prankText.innerText = pesan[hitungKabur];
+                hitungKabur++;
+            } else {
+                // Tombol kembali normal setelah 4x usaha
+                btn.style.transform = `translate(-50%, 0)`;
+                prankText.innerText = "Yowes lah, iso diklik saiki... 🙄";
+            }
+        }
+
+        function lanjutSlide3() {
+            showSlide(2); // Pindah ke Slide 3
+        }
+
+        function ulangKembali() {
+            hitungKabur = 0;
+            document.getElementById('prank-text').innerText = "";
+            document.getElementById('btn-kabur').style.transform = `translate(-50%, 0)`;
+            showSlide(0); // Kembali ke Slide 1
+        }
+    </script>
+</body>
+</html>
